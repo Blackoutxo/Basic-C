@@ -23,7 +23,7 @@ void showHelp();
 int list_contacts();
 
 int main() {
-  char choice_buffer;
+  char choice_buffer[INPUT_LENGTH];
   int running = 1;
 
   printf("----Welcome to the contact book----/n");
@@ -31,10 +31,9 @@ int main() {
 
   while (running) {
     printf("Enter command (a/l/h/q): ");
-
-    scanf("%a", &choice_buffer);
+      if (fgets(choice_buffer, sizeof(choice_buffer), stdin) == NULL) break;
         
-      char cmd = tolower(choice_buffer);
+      char cmd = tolower(choice_buffer[0]);
 
     switch(cmd) {
       case 'a' :
@@ -140,7 +139,6 @@ int read_from_csv(Contact contact_array[]) {
     return 0;
   }
   
-
   char buffer[(INPUT_LENGTH * 4 + 5)]; 
                         
   int i = 0; 
