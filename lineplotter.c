@@ -56,8 +56,8 @@ int main() {
 }
 
 int slope() {
-    double slope = ask_data("Enter Slope:");
-    double y_intercept = ask_data("y_intercept:");
+    double slope = ask_data("m (Slope)");
+    double y_intercept = ask_data("b (y-intercept)");
 
     printf("\x1b[8;%d;%dt", HEIGHT + 2, WIDTH + 5); 
     printf("\x1b[?25l"); 
