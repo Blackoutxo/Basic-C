@@ -49,6 +49,10 @@ int main() {
       running = 0;
       break;
 
+      case 'h' :
+      showHelp();
+      break;
+
       default:
       printf("Not a known command! retry.");
       break;
@@ -85,7 +89,7 @@ int add_new_entry() {
   fgets(number, INPUT_LENGTH, stdin); trim_newline(number);
 
   // Append
-  fprintf(fptr, "\n%s,%s,%s,%s", name, address, email, number);
+  fprintf(fptr, "%s,%s,%s,%s\n", name, address, email, number);
   fclose(fptr); // Close
 
   printf("\nSaved contact!\n\n");
